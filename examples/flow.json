@@ -1,0 +1,142 @@
+[
+  {
+    "action": "sponsor",
+    "body": {
+      "fund": "F",
+      "cause": "教育",
+      "budget": 1000,
+      "ratio": 150,
+      "ceiling": 800
+    },
+    "expect": {
+      "free": 1000
+    }
+  },
+  {
+    "action": "sponsor",
+    "body": {
+      "fund": "G",
+      "cause": "助老",
+      "budget": 2000,
+      "ratio": 100,
+      "ceiling": 900
+    },
+    "expect": {
+      "free": 2000
+    }
+  },
+  {
+    "action": "pledge",
+    "body": {
+      "gift": "D",
+      "donor": "林",
+      "topics": [
+        "助老",
+        "教育"
+      ],
+      "cents": 600
+    },
+    "expect": {
+      "cents": 600
+    }
+  },
+  {
+    "action": "recommend",
+    "body": {
+      "quote": "Q",
+      "gift": "D"
+    },
+    "expect": {
+      "ranking": [
+        "F",
+        "G"
+      ]
+    }
+  },
+  {
+    "action": "freeze",
+    "body": {
+      "hold_id": "H",
+      "quote": "Q",
+      "fund": "F"
+    },
+    "expect": {
+      "amount": 800
+    }
+  },
+  {
+    "action": "sponsor",
+    "body": {
+      "fund": "F",
+      "cause": "教育",
+      "budget": 700,
+      "ratio": 150,
+      "ceiling": 800
+    },
+    "error": "committed_budget"
+  },
+  {
+    "action": "reconcile",
+    "body": {
+      "receipt": "R",
+      "hold_id": "H",
+      "received": 500
+    },
+    "error": "amount_mismatch"
+  },
+  {
+    "action": "reconcile",
+    "body": {
+      "receipt": "R",
+      "hold_id": "H",
+      "received": 0
+    },
+    "expect": {
+      "outcome": "released"
+    }
+  },
+  {
+    "action": "freeze",
+    "body": {
+      "hold_id": "H2",
+      "quote": "Q",
+      "fund": "F"
+    },
+    "error": "refresh_funds"
+  },
+  {
+    "action": "recommend",
+    "body": {
+      "quote": "Q2",
+      "gift": "D"
+    },
+    "expect": {
+      "ranking": [
+        "F",
+        "G"
+      ]
+    }
+  },
+  {
+    "action": "freeze",
+    "body": {
+      "hold_id": "H2",
+      "quote": "Q2",
+      "fund": "F"
+    },
+    "expect": {
+      "phase": "held"
+    }
+  },
+  {
+    "action": "reconcile",
+    "body": {
+      "receipt": "R2",
+      "hold_id": "H2",
+      "received": 600
+    },
+    "expect": {
+      "outcome": "paid"
+    }
+  }
+]
